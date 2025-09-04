@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Dumbbell } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Dumbbell } from "lucide-react";
+import logo from "../images/logo.jpg";
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,39 +13,48 @@ const Header: React.FC = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navigation = [
-    { name: 'Home', href: '/' },
-    { name: 'About', href: '/about' },
-    { name: 'Services', href: '/services' },
-    { name: 'Trainers', href: '/trainers' },
-    { name: 'Membership', href: '/membership' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'Contact', href: '/contact' },
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
+    { name: "Trainers", href: "/trainers" },
+    { name: "Membership", href: "/membership" },
+    { name: "Gallery", href: "/gallery" },
+    { name: "Contact", href: "/contact" },
   ];
 
   return (
-    <header 
+    <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-dark-950/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
+        isScrolled
+          ? "bg-dark-950/95 backdrop-blur-sm shadow-lg"
+          : "bg-transparent"
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link 
-            to="/" 
+          <Link
+            to="/"
             className="flex items-center space-x-3 group transition-transform duration-300 hover:scale-105"
           >
-            <div className="bg-gradient-to-r from-primary-500 to-primary-400 p-2 rounded-lg">
+            <img
+              src={logo}
+              alt=""
+              style={{ height: "60px", borderRadius: "5px" }}
+            />
+            {/* <div className="bg-gradient-to-r from-primary-500 to-primary-400 p-2 rounded-lg">
               <Dumbbell className="h-8 w-8 text-white" />
-            </div>
+            </div> */}
             <div>
               <h1 className="text-xl font-bold text-white">THE ULTRA</h1>
-              <p className="text-primary-500 text-sm font-semibold">FITNESS GYM</p>
+              <p className="text-primary-500 text-sm font-semibold">
+                FITNESS GYM
+              </p>
             </div>
           </Link>
 
@@ -55,13 +65,19 @@ const Header: React.FC = () => {
                 key={item.name}
                 to={item.href}
                 className={`text-sm font-medium transition-all duration-300 hover:text-primary-500 relative group ${
-                  location.pathname === item.href ? 'text-primary-500' : 'text-white'
+                  location.pathname === item.href
+                    ? "text-primary-500"
+                    : "text-white"
                 }`}
               >
                 {item.name}
-                <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 transform transition-transform duration-300 ${
-                  location.pathname === item.href ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                }`}></span>
+                <span
+                  className={`absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 transform transition-transform duration-300 ${
+                    location.pathname === item.href
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
               </Link>
             ))}
           </nav>
@@ -81,7 +97,11 @@ const Header: React.FC = () => {
             className="md:hidden text-white hover:text-primary-500 transition-colors duration-300"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
 
@@ -95,8 +115,8 @@ const Header: React.FC = () => {
                   to={item.href}
                   className={`block px-4 py-3 text-base font-medium rounded-lg transition-all duration-300 ${
                     location.pathname === item.href
-                      ? 'text-primary-500 bg-primary-500/10'
-                      : 'text-white hover:text-primary-500 hover:bg-primary-500/5'
+                      ? "text-primary-500 bg-primary-500/10"
+                      : "text-white hover:text-primary-500 hover:bg-primary-500/5"
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
