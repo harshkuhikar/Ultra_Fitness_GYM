@@ -1,13 +1,13 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ChevronRight, Play } from 'lucide-react';
+import React from "react";
+import { Link } from "react-router-dom";
+import { ChevronRight, Play } from "lucide-react";
 
 const Hero: React.FC = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-dark-950 overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img 
+        <img
           src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=1920"
           alt="Gym Equipment"
           className="w-full h-full object-cover"
@@ -17,26 +17,26 @@ const Hero: React.FC = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 hero-content">
         <div className="max-w-4xl">
           <div className="animate-fadeInUp">
             <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-              Transform Your{' '}
+              Transform Your{" "}
               <span className="bg-gradient-to-r from-primary-500 to-primary-400 bg-clip-text text-transparent">
                 Body
               </span>
-              .{' '}
-              <br className="hidden sm:block" />
-              Elevate Your{' '}
+              . <br className="hidden sm:block" />
+              Elevate Your{" "}
               <span className="bg-gradient-to-r from-primary-500 to-primary-400 bg-clip-text text-transparent">
                 Life
               </span>
               .
             </h1>
-            
+
             <p className="text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed">
-              At The Ultra Fitness Gym, we don't just train bodies – we transform lifestyles. 
-              Join our community of champions and discover your ultimate potential.
+              At The Ultra Fitness Gym, we don't just train bodies – we
+              transform lifestyles. Join our community of champions and discover
+              your ultimate potential.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -47,7 +47,7 @@ const Hero: React.FC = () => {
                 Join Now
                 <ChevronRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
-              
+
               <button className="inline-flex items-center bg-white/10 backdrop-blur-sm border-2 border-white/20 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:bg-white/20 hover:border-primary-500/50 transform hover:scale-105 group">
                 <Play className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform duration-300" />
                 Book Free Trial
@@ -57,19 +57,27 @@ const Hero: React.FC = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-white/10">
               <div className="text-center group">
-                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">500+</div>
+                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">
+                  500+
+                </div>
                 <div className="text-gray-300 text-sm">Happy Members</div>
               </div>
               <div className="text-center group">
-                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">50+</div>
+                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">
+                  50+
+                </div>
                 <div className="text-gray-300 text-sm">Expert Trainers</div>
               </div>
               <div className="text-center group">
-                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">5+</div>
+                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">
+                  5+
+                </div>
                 <div className="text-gray-300 text-sm">Years Experience</div>
               </div>
               <div className="text-center group">
-                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">24/7</div>
+                <div className="text-3xl font-bold text-primary-500 mb-2 group-hover:scale-110 transition-transform duration-300">
+                  24/7
+                </div>
                 <div className="text-gray-300 text-sm">Gym Access</div>
               </div>
             </div>
